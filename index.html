@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ТопКарточка — ИИ-студия карточек и видеообложек для WB, Ozon и Авито за 4 секунды</title>
-  <meta name="description" content="Превращаем обычное фото товара с телефона в студийную карточку 900×1200 с идеальной русской инфографикой, SEO и видеообложкой MP4 за 4 секунды. Без искажения товара и опечаток." />
+  <title>ТопКарточка — студийные карточки, уникальные ИИ-фоны и видеообложки для WB и Ozon</title>
+  <meta name="description" content="Превращаем фото товара с телефона в карточку 900×1200 за 10–15 секунд: 100% оригинальный товар, уникальные ИИ-фоны по описанию на русском, 3-слайдовая воронка с макро-лупой 2× и 8-сек видеообложки с музыкой для WB и Ozon." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://peter91peter91.github.io/topkartochka/" />
-  <meta property="og:title" content="ТопКарточка — карточки и видеообложки для WB и Ozon за 4 секунды" />
-  <meta property="og:description" content="Товар остаётся 100% оригинальным, идеальный русский текст, 5 фотореалистичных подиумов + видеообложка MP4." />
+  <meta property="og:title" content="ТопКарточка — карточки, уникальные ИИ-фоны и видеообложки для WB и Ozon" />
+  <meta property="og:description" content="100% оригинальный товар, свой фон по описанию за 10–20 сек, 3 слайда воронки + Макро 2× и 8-сек видеообложки со студийным бликом и спокойной музыкой." />
   <meta property="og:image" content="https://peter91peter91.github.io/topkartochka/img/after_sneaker_dark.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://peter91peter91.github.io/topkartochka/" />
@@ -20,7 +20,7 @@
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Telegram, Web, iOS, Android",
     "url": "https://peter91peter91.github.io/topkartochka/",
-    "description": "Telegram-бот для селлеров Wildberries, Ozon и Авито: превращает фото товара с телефона в студийную карточку 900x1200 с русской инфографикой, SEO-описанием и видеообложкой MP4 за 4 секунды.",
+    "description": "Telegram-бот для селлеров Wildberries, Ozon и Авито: превращает фото товара с телефона в карточку 900x1200 за 10-15 секунд с уникальными ИИ-фонами по русскому описанию, 3-слайдовой воронкой, SEO и 8-секундной видеообложкой MP4 с музыкой.",
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "RUB",
@@ -93,11 +93,13 @@
     .section { padding: 48px 0; }
     .section h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin-bottom: 26px; text-align: center; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
     }
     .card h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
     .card p { font-size: 15px; color: var(--muted); }
+    .speed-val { font-size: 26px; font-weight: 800; color: #fcd34d; margin-bottom: 4px; }
     .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .price-card { text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
     .price-card.featured { border-color: rgba(124,58,237,0.65); background: linear-gradient(180deg, rgba(124,58,237,0.16) 0%, var(--card) 100%); }
@@ -110,7 +112,7 @@
     }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 30px; }
-      .grid-3 { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .gallery { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -127,13 +129,13 @@
 
     <section class="hero">
       <div>
-        <div class="promo-chip">⚡ Готово за 4 секунды прямо в Telegram</div>
-        <h1>Студийные карточки и видеообложки для <span>WB и Ozon</span> из фото с телефона</h1>
-        <p>Без дизайнеров за 2 500 ₽, без искажения товара и без «нейросетевой каши» в русском тексте. Просто отправьте фото товара в бот — превью бесплатно.</p>
+        <div class="promo-chip">⚡ Карточка за 10–15 сек • Вся воронка меньше 1 минуты</div>
+        <h1>Карточки с <span>уникальными ИИ-фонами</span> и видеообложки для WB и Ozon</h1>
+        <p>Без дизайнеров за 2 500 ₽, без шаблонных одинаковых подиумов, без перерисовки товара и без опечаток в русском тексте. Отправьте фото в Telegram — превью бесплатно.</p>
         <a class="cta-btn" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">
           🚀 Попробовать бесплатно в Telegram
         </a>
-        <div class="sub-note">✅ 100% оригинальный товар • 5 фотореалистичных подиумов • Авто-текст + SEO • Скидка -20% активируется по кнопке</div>
+        <div class="sub-note">✅ 100% оригинальный товар • Свой фон текстом на русском • 3 слайда + Макро 2× • Видео 8с с музыкой</div>
       </div>
 
       <div class="hero-visual">
@@ -142,48 +144,70 @@
           <img src="img/before_sneaker.jpg" alt="Исходное фото товара на полу" />
         </div>
         <div class="shot-box">
-          <span class="shot-label label-after">ПОСЛЕ • 4 сек</span>
-          <img src="img/after_sneaker_dark.jpg" alt="Готовая студийная карточка WB и Ozon" />
+          <span class="shot-label label-after">Уникальный ИИ-фон</span>
+          <img src="img/after_sneaker_dark.jpg" alt="Готовая студийная карточка WB и Ozon на уникальном ИИ-фоне" />
         </div>
       </div>
     </section>
 
     <section class="section">
-      <h2>Почему селлеры выбирают ТопКарточку</h2>
+      <h2>Чем ТопКарточка отличается от обычных нейросетей</h2>
       <div class="grid-3">
         <div class="card">
-          <h3>🎯 Товар на 100% ваш</h3>
-          <p>Точная пиксельная вырезка сохраняет оригинал без галлюцинаций ИИ. Покупатель получает ровно то, что видел на фото — меньше возвратов на ПВЗ.</p>
+          <h3>🎯 Товар на 100% ваш + живая посадка</h3>
+          <p>Товар никогда не перерисовывается: аккуратно переносим ваш оригинал на сплошную студийную поверхность и строим естественную тень по контуру дна. Покупатель на ПВЗ получает ровно то, что видел на фото.</p>
         </div>
         <div class="card">
-          <h3>✍️ Идеальный русский текст</h3>
-          <p>Зрячий ИИ сам узнаёт товар даже по голому фото и пишет буллиты + SEO, а текст верстается чистым слоем поверх сцены — 0 опечаток, правка за 1 сек.</p>
+          <h3>🎨 Уникальные ИИ-фоны и свой фон текстом</h3>
+          <p>Не нужно ставить товар на заезженные шаблонные подиумы. Генерируйте уникальные фотореалистичные сцены в 1 клик или просто напишите по-русски любой фон (дуб, бетон, снег, студия) — готово за 10–20 сек.</p>
         </div>
         <div class="card">
           <h3>🎬 3-слайдовая воронка + A/B тест + видео 8с</h3>
-          <p>5 подиумов + 3 макета (Классика, Крупный CTR и тренд Bento 2026), готовые 2-й и 3-й слайды (с макро-лупой 2×), A/B тест CTR и 8-сек видеообложка со студийным бликом под Ozon и WB.</p>
+          <p>Обложка в стиле Bento 2026 (чистые зоны WB/Ozon без спама и опечаток), 2-й слайд с выгодами, 3-й слайд с 2× макро-лупой фактуры, A/B тест CTR и плавная 8-сек видеообложка MP4 с уникальной спокойной музыкой.</p>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <h2>Реальные примеры «До / После»</h2>
+      <h2>Реальное время выдачи прямо в Telegram</h2>
+      <div class="grid-4">
+        <div class="card">
+          <div class="speed-val">10–15 сек</div>
+          <p>Первая карточка с нуля: вырезка, тень, авто-текст и SEO</p>
+        </div>
+        <div class="card">
+          <div class="speed-val">10–20 сек</div>
+          <p>Уникальный ИИ-фон или свой фон по описанию на русском</p>
+        </div>
+        <div class="card">
+          <div class="speed-val">5–10 сек</div>
+          <p>8-сек видеообложка MP4 (WB/Ozon) со студийным бликом и музыкой</p>
+        </div>
+        <div class="card">
+          <div class="speed-val">&lt; 1 минуты</div>
+          <p>Полная серия из 3 слайдов + свой фон + видеообложка + SEO</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Реальные примеры «До / После» с телефона</h2>
       <div class="gallery">
         <div class="shot-box">
           <span class="shot-label label-before">ДО • кухня</span>
           <img src="img/before_thermos.jpg" alt="Исходник термоса на кухонном столе" />
         </div>
         <div class="shot-box">
-          <span class="shot-label label-after">Мрамор • V4 тень</span>
-          <img src="img/after_thermos_eco.jpg" alt="Карточка термоса на мраморном подиуме" />
+          <span class="shot-label label-after">ИИ-фон • Дуб</span>
+          <img src="img/after_thermos_eco.jpg" alt="Термос на уникальном дубовом ИИ-фоне с естественной тенью" />
         </div>
         <div class="shot-box">
-          <span class="shot-label label-after">Слайд 1 • Bento 2026</span>
-          <img src="img/after_sneaker_dark.jpg" alt="Обложка Bento 2026 без спама" />
+          <span class="shot-label label-after">Свой фон • Снег</span>
+          <img src="img/after_thermos_winter.jpg" alt="Сезонный фон по русскому запросу: снег, ёлки и гирлянда" />
         </div>
         <div class="shot-box">
           <span class="shot-label label-after">Слайд 3 • Макро 2×</span>
-          <img src="img/after_sneaker_wb.jpg" alt="3-й слайд Макро 2x деталей товара" />
+          <img src="img/after_sneaker_wb.jpg" alt="3-й слайд Макро 2x деталей товара для снижения возвратов" />
         </div>
       </div>
     </section>
@@ -197,8 +221,8 @@
             <div class="price-val"><span class="price-old">490 ₽</span>390 ₽</div>
             <ul class="price-list">
               <li>✔ 5 HD-карточек 900×1200 без знака</li>
-              <li>✔ 1 видеообложка MP4</li>
-              <li>✔ Смена 5 подиумов и текста бесплатно</li>
+              <li>✔ 1 видеообложка 8с MP4 с музыкой</li>
+              <li>✔ Уникальные ИИ-фоны, 5 стилей и правка текста — бесплатно</li>
               <li>✔ Кредиты не сгорают</li>
             </ul>
           </div>
@@ -211,9 +235,9 @@
             <div class="price-val"><span class="price-old">1 990 ₽</span>1 590 ₽</div>
             <ul class="price-list">
               <li>✔ 40 HD-карточек (~40 ₽/шт)</li>
-              <li>✔ 5 видеообложек MP4</li>
-              <li>✔ Авто-SEO описания для WB / Ozon</li>
-              <li>✔ Оплата СБП / Карты РФ через ЮKassa</li>
+              <li>✔ 5 видеообложек 8с MP4 с музыкой</li>
+              <li>✔ Полная 3-слайдовая воронка + A/B тест + SEO</li>
+              <li>✔ Оплата СБП / Карты РФ через ЮKassa с чеком</li>
             </ul>
           </div>
           <a class="cta-btn" style="padding:14px 20px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">Выбрать тариф</a>
@@ -225,8 +249,8 @@
             <div class="price-val"><span class="price-old">4 990 ₽</span>3 990 ₽</div>
             <ul class="price-list">
               <li>✔ 150 HD-карточек (~27 ₽/шт)</li>
-              <li>✔ 20 видеообложек MP4</li>
-              <li>✔ Идеально для менеджеров и студий</li>
+              <li>✔ 20 видеообложек 8с MP4 с музыкой</li>
+              <li>✔ Идеально для менеджеров МП и агентств</li>
               <li>✔ Рефералка: +1 HD бесплатно за друга</li>
             </ul>
           </div>
@@ -240,15 +264,15 @@
       <div class="grid-3">
         <div class="card">
           <h3>Подходит ли формат для WB и Ozon?</h3>
-          <p>Да, все карточки и видеообложки MP4 сразу выгружаются в официальном вертикальном формате 900×1200 (3:4) — можно загружать в личный кабинет без обрезки.</p>
+          <p>Да, все карточки и 8-секундные видеообложки MP4 сразу выгружаются в официальном формате 900×1200 (3:4) с соблюдением безопасных зон WB и Ozon — можно загружать в кабинет без обрезки.</p>
         </div>
         <div class="card">
           <h3>Можно попробовать бесплатно?</h3>
-          <p>Да! Загрузка фото, вырезка, смена всех 5 подиумов, 2 макетов и правка текста в чате бесплатны. Платите только за скачивание HD-версии без водяного знака.</p>
+          <p>Да! Загрузка фото, вырезка, генерация уникальных ИИ-фонов, свой фон по описанию, смена 5 стилей, 3 макетов и правка текста бесплатны. Платите только за скачивание HD-версии без знака.</p>
         </div>
         <div class="card">
           <h3>Как оплатить и получить чек?</h3>
-          <p>Мгновенная оплата по СБП или картой РФ через ЮKassa прямо внутри бота. Зачисление автоматическое за 10 секунд, выдаётся официальный чек самозанятого.</p>
+          <p>Мгновенная оплата по СБП или картой РФ через ЮKassa прямо внутри бота. Зачисление автоматическое за 5–10 секунд, выдаётся официальный чек самозанятого.</p>
         </div>
       </div>
     </section>

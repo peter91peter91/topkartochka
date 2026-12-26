@@ -24,7 +24,7 @@
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "RUB",
-      "lowPrice": "390",
+      "lowPrice": "290",
       "highPrice": "4990"
     }
   }
@@ -124,7 +124,7 @@
         <img src="img/logo.jpg" alt="ТопКарточка" />
         ТопКарточка
       </a>
-      <div class="promo-chip">🎁 2 HD-карточки + 1 видео бесплатно на тест</div>
+      <div class="promo-chip" id="header-promo-chip">🎄 Акция -40% до 11 января • +2 HD и 1 видео бесплатно</div>
     </header>
 
     <section class="hero">
@@ -135,7 +135,7 @@
         <a class="cta-btn" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">
           🎁 Забрать 2 HD-карточки бесплатно
         </a>
-        <div class="sub-note">✅ 100% оригинальный товар • Первые 2 HD-карточки и 1 видео бесплатно • Если решите брать пакет дальше — скидка -20% по ссылке • +1 HD за отзыв</div>
+        <div class="sub-note" id="hero-promo-note">✅ 100% оригинальный товар • Первые 2 HD-карточки и 1 видео бесплатно • Новогодняя акция -40% на пакеты до 11 января • +1 HD за отзыв</div>
       </div>
 
       <div class="hero-visual">
@@ -229,17 +229,17 @@
     </section>
 
     <section class="section">
-      <h2>Тарифы со скидкой -20% по ссылке (промокод START20)</h2>
+      <h2 id="tariffs-heading">🎄 Новогодняя акция -40% до 11 января (пакеты не сгорают)</h2>
       <div class="grid-3">
         <div class="card price-card">
           <div>
             <h3>Пробный • 5 карточек</h3>
-            <div class="price-val"><span class="price-old">490 ₽</span>390 ₽</div>
+            <div class="price-val"><span class="price-old">490 ₽</span><span id="price-starter">290 ₽</span></div>
             <ul class="price-list">
-              <li>✔ 5 HD-карточек 900×1200 без знака</li>
-              <li>✔ 1 видеообложка 8с MP4 с музыкой</li>
-              <li>✔ Уникальные ИИ-фоны, 5 стилей и правка текста — бесплатно</li>
-              <li>✔ Кредиты не сгорают</li>
+              <li>✔ 5 HD-карточек (<span id="per-starter">~58 ₽/шт</span>) без знака</li>
+              <li>✔ 1 видеообложка 8с MP4 (с музыкой или без)</li>
+              <li>✔ Все 4 слайда, свои фоны и правка текста — бесплатно</li>
+              <li>✔ Кредиты не сгорают (в отличие от подписок)</li>
             </ul>
           </div>
           <a class="cta-btn" style="padding:14px 20px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">Открыть в Telegram</a>
@@ -247,11 +247,11 @@
 
         <div class="card price-card featured">
           <div>
-            <h3>🔥 Селлер • 40 карточек</h3>
-            <div class="price-val"><span class="price-old">1 990 ₽</span>1 590 ₽</div>
+            <h3>⭐ Селлер • 40 карточек</h3>
+            <div class="price-val"><span class="price-old">1 990 ₽</span><span id="price-seller">1 190 ₽</span></div>
             <ul class="price-list">
-              <li>✔ 40 HD-карточек (~40 ₽/шт)</li>
-              <li>✔ 5 видеообложек 8с MP4 с музыкой</li>
+              <li>✔ 40 HD-карточек (<span id="per-seller">~30 ₽/шт</span>)</li>
+              <li>✔ 5 видеообложек 8с MP4 (3:4 и Ozon 1:1)</li>
               <li>✔ Полная 4-слайдовая воронка + 2 варианта (A/B) + SEO</li>
               <li>✔ Оплата СБП / Карты РФ через ЮKassa с чеком</li>
             </ul>
@@ -262,10 +262,10 @@
         <div class="card price-card">
           <div>
             <h3>Менеджер / Про • 150 карточек</h3>
-            <div class="price-val"><span class="price-old">4 990 ₽</span>3 990 ₽</div>
+            <div class="price-val"><span class="price-old">4 990 ₽</span><span id="price-pro">2 990 ₽</span></div>
             <ul class="price-list">
-              <li>✔ 150 HD-карточек (~27 ₽/шт)</li>
-              <li>✔ 20 видеообложек 8с MP4 с музыкой</li>
+              <li>✔ 150 HD-карточек (<span id="per-pro">~20 ₽/шт</span>)</li>
+              <li>✔ 20 видеообложек 8с MP4</li>
               <li>✔ Идеально для менеджеров МП и агентств</li>
               <li>✔ Рефералка: +1 HD бесплатно за друга</li>
             </ul>
@@ -304,5 +304,48 @@
       </div>
     </footer>
   </div>
+  <script>
+  (function () {
+    // 100% synced with backend config.py get_active_promo() (Moscow time UTC+3)
+    var nowUtc = new Date();
+    var msk = new Date(nowUtc.getTime() + 3 * 3600 * 1000);
+    var y = msk.getUTCFullYear(), m = msk.getUTCMonth() + 1, d = msk.getUTCDate();
+    var ymd = y * 10000 + m * 100 + d;
+    var months = ["", "января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+
+    var pct = 20, until = "", title = "";
+    if (ymd <= 20270111) {
+      pct = 40; until = "11 января"; title = "🎄 Новогодняя акция -40% до 11 января";
+    } else if (ymd <= 20270118) {
+      pct = 30; until = "18 января"; title = "🔥 Акция января -30% до 18 января";
+    } else if (ymd <= 20270125) {
+      pct = 20; until = "25 января"; title = "🔥 Акция недели -20% до 25 января";
+    } else {
+      var dow = (msk.getUTCDay() + 6) % 7; // Mon=0 .. Sun=6
+      var sun = new Date(Date.UTC(y, m - 1, d + (6 - dow)));
+      until = sun.getUTCDate() + " " + months[sun.getUTCMonth() + 1];
+      pct = 20; title = "🔥 Акция недели -20% до " + until;
+    }
+
+    function calc(base) {
+      return Math.max(90, Math.round((base * (100 - pct) / 100) / 10) * 10);
+    }
+    function fmt(n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+    }
+
+    var p5 = calc(490), p40 = calc(1990), p150 = calc(4990);
+    var el = function (id) { return document.getElementById(id); };
+    if (el("header-promo-chip")) el("header-promo-chip").textContent = title + " • +2 HD и 1 видео бесплатно";
+    if (el("hero-promo-note")) el("hero-promo-note").textContent = "✅ 100% оригинальный товар • Первые 2 HD-карточки и 1 видео бесплатно • " + title + " • +1 HD за отзыв";
+    if (el("tariffs-heading")) el("tariffs-heading").textContent = title + " (пакеты не сгорают)";
+    if (el("price-starter")) el("price-starter").textContent = fmt(p5);
+    if (el("price-seller")) el("price-seller").textContent = fmt(p40);
+    if (el("price-pro")) el("price-pro").textContent = fmt(p150);
+    if (el("per-starter")) el("per-starter").textContent = "~" + Math.floor(p5 / 5) + " ₽/шт";
+    if (el("per-seller")) el("per-seller").textContent = "~" + Math.floor(p40 / 40) + " ₽/шт";
+    if (el("per-pro")) el("per-pro").textContent = "~" + Math.floor(p150 / 150) + " ₽/шт";
+  })();
+  </script>
 </body>
 </html>

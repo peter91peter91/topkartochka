@@ -82,12 +82,15 @@
     .hero-visual {
       display: grid; grid-template-columns: 0.72fr 1fr; gap: 14px; align-items: center;
     }
-    .shot-box { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 22px 48px rgba(0,0,0,0.45); }
-    .shot-box img { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; }
+    .shot-box { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 22px 48px rgba(0,0,0,0.45); background: #0f1320; }
+    .shot-box img, .shot-box video { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; }
     .shot-label {
-      position: absolute; top: 12px; left: 12px; padding: 6px 12px; border-radius: 999px;
+      position: absolute; top: 12px; left: 12px; z-index: 2; pointer-events: none; padding: 6px 12px; border-radius: 999px;
       font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
     }
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .video-cap { padding: 14px 16px; font-size: 14px; color: #cbd5e1; border-top: 1px solid var(--border); }
+    .video-cap strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 3px; }
     .label-before { background: rgba(220,38,38,0.92); color: #fff; }
     .label-after { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); color: #0b0d14; }
     .section { padding: 48px 0; }
@@ -112,7 +115,7 @@
     }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 30px; }
-      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .grid-3, .grid-4, .video-grid { grid-template-columns: 1fr; }
       .gallery { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -162,8 +165,8 @@
           <p>Не нужно ставить товар на заезженные шаблонные подиумы. Генерируйте уникальные фотореалистичные сцены в 1 клик или просто напишите по-русски любой фон (дуб, бетон, снег, студия) — готово за 10–20 сек.</p>
         </div>
         <div class="card">
-          <h3>🎬 4 слайда воронки + Симулятор WB + видео 8с</h3>
-          <p>Обложка + Выгоды + крупный план 2× + сравнение «Наш vs Аналог», бесплатный симулятор мобильной выдачи WB/Ozon и плавная видеообложка 1080×1440 со спокойной музыкой.</p>
+          <h3>🎬 4 слайда воронки + Симулятор WB + видео Motion Pro</h3>
+          <p>Обложка + Выгоды + крупный план 2× + сравнение «Наш vs Аналог», бесплатный симулятор выдачи WB/Ozon и динамическая 8-сек видеообложка 1080×1440: плавный зум, живая макро-лупа 2× и поочерёдная подсветка выгод 01→03 с музыкой.</p>
         </div>
       </div>
     </section>
@@ -180,8 +183,8 @@
           <p>Уникальный ИИ-фон или свой фон по описанию на русском</p>
         </div>
         <div class="card">
-          <div class="speed-val">5–10 сек</div>
-          <p>8-сек видеообложка MP4 (WB/Ozon) со студийным бликом и музыкой</p>
+          <div class="speed-val">3–6 сек</div>
+          <p>8-сек видеообложка Motion Pro (3 сцены + живая макро-лупа 2× и музыка)</p>
         </div>
         <div class="card">
           <div class="speed-val">&lt; 1 минуты</div>
@@ -224,6 +227,45 @@
         <div class="shot-box">
           <span class="shot-label label-after">Слайд 3 • Макро 2×</span>
           <img src="img/after_handbag_macro.jpg" alt="3-й слайд Макро 2x кожи и фурнитуры" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🎬 Живые видеообложки 8 сек (обновлённый Motion Pro)</h2>
+      <p style="text-align:center;color:var(--muted);max-width:680px;margin:-14px auto 26px;font-size:16px;">
+        Товар остаётся на 100% вашим без искажений: плавный наезд камеры, живая макро-лупа 2× по реальной фактуре, подсветка выгод 01→02→03 и бесшовный цикл. Собирается за 3–6 секунд с музыкой или без.
+      </p>
+      <div class="video-grid">
+        <div class="shot-box">
+          <span class="shot-label label-after">Мрамор • 8 сек MP4</span>
+          <video autoplay muted loop playsinline controls preload="metadata" poster="video/poster_handbag.jpg">
+            <source src="video/motion_handbag_marble.mp4" type="video/mp4" />
+          </video>
+          <div class="video-cap">
+            <strong>Светлый мрамор (Сумка)</strong>
+            Плавный зум → живая лупа 2× по коже и застёжке → подсветка выгод
+          </div>
+        </div>
+        <div class="shot-box">
+          <span class="shot-label label-after">Базальт • 8 сек MP4</span>
+          <video autoplay muted loop playsinline controls preload="metadata" poster="video/poster_thermos.jpg">
+            <source src="video/motion_thermos_dark.mp4" type="video/mp4" />
+          </video>
+          <div class="video-cap">
+            <strong>Тёмный базальт (Термокружка)</strong>
+            Золотые акценты, параллакс-переходы и мягкое свечение карточек 01→03
+          </div>
+        </div>
+        <div class="shot-box">
+          <span class="shot-label label-after">Сочный WB • 8 сек MP4</span>
+          <video autoplay muted loop playsinline controls preload="metadata" poster="video/poster_sneaker.jpg">
+            <source src="video/motion_sneaker_wb.mp4" type="video/mp4" />
+          </video>
+          <div class="video-cap">
+            <strong>Фиолетовый WB (Кроссовки)</strong>
+            Макро-лупа по сетке и шнуровке + фиолетовая подсветка в тон витрины
+          </div>
         </div>
       </div>
     </section>
@@ -284,7 +326,7 @@
         </div>
         <div class="card">
           <h3>Можно попробовать бесплатно?</h3>
-          <p>Да! Сейчас на старте каждому новому аккаунту сразу начисляются 2 полноценные HD-карточки без водяного знака и 1 видеообложка на пробу (плюс ещё +1 HD за честный отзыв). А превью, смена фонов и правка текста бесплатны всегда.</p>
+          <p>Да! Сейчас на старте каждому новому аккаунту сразу начисляются 2 полноценные HD-карточки без водяного знака и 1 видеообложка на пробу. Плюс дарим +1 HD и +1 видео за найденный баг или идею и до +4 HD за честные отзывы. А превью, смена фонов и правка текста бесплатны всегда.</p>
         </div>
         <div class="card">
           <h3>Как оплатить и получить чек?</h3>

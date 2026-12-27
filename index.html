@@ -9,7 +9,7 @@
   <meta property="og:url" content="https://topkartochka-ai.ru/" />
   <meta property="og:title" content="ТопКарточка — карточки, уникальные ИИ-фоны и видеообложки для WB, Ozon, Яндекс.Маркета и Авито" />
   <meta property="og:description" content="Пресеты под WB, Ozon, Яндекс.Маркет и Авито: 100% оригинальный товар, свой фон текстом за 10–20 сек, чёткость 2×, бренд-стиль, альбомы до 10 фото в ZIP, 7 слайдов воронки и 8с видеообложки с музыкой." />
-  <meta property="og:image" content="https://topkartochka-ai.ru/img/after_handbag_boutique.jpg" />
+  <meta property="og:image" content="https://topkartochka-ai.ru/img/after_perfume_warm.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://topkartochka-ai.ru/" />
   <script type="application/ld+json">
@@ -79,8 +79,24 @@
     }
     .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(124, 58, 237, 0.56); }
     .sub-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+    .hero-visual-wrap { display: flex; flex-direction: column; gap: 12px; }
     .hero-visual {
       display: grid; grid-template-columns: 0.72fr 1fr; gap: 14px; align-items: center;
+    }
+    .hero-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .hero-tab {
+      appearance: none; border: 1px solid var(--border); background: rgba(19, 23, 36, 0.85);
+      color: #cbd5e1; font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 10px 12px; border-radius: 12px; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .hero-tab:hover { border-color: rgba(192,132,252,0.5); color: #fff; }
+    .hero-tab.active {
+      background: linear-gradient(135deg, rgba(124,58,237,0.34) 0%, rgba(245,158,11,0.22) 100%);
+      border-color: rgba(245,158,11,0.65); color: #fff;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.25);
     }
     .shot-box { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 22px 48px rgba(0,0,0,0.45); background: #0f1320; }
     .shot-box img, .shot-box video { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; }
@@ -163,14 +179,21 @@
         <div class="sub-note" id="hero-promo-note">✅ 100% оригинальный товар • Первые 2 HD-карточки и 1 видео бесплатно • Новогодняя акция -40% на пакеты до 11 января • +1 HD за отзыв</div>
       </div>
 
-      <div class="hero-visual">
-        <div class="shot-box">
-          <span class="shot-label label-before">ДО • пол в прихожей</span>
-          <img src="img/before_handbag.jpg" alt="Исходное фото кожаной сумки на плитке в прихожей" />
+      <div class="hero-visual-wrap">
+        <div class="hero-visual">
+          <div class="shot-box">
+            <span class="shot-label label-before" id="hero-before-lbl">ДО • деревянный стол</span>
+            <img id="hero-before-img" src="img/before_perfume.jpg" alt="Исходное фото флакона парфюма на обычном столе" />
+          </div>
+          <div class="shot-box">
+            <span class="shot-label label-after" id="hero-after-lbl">ПОСЛЕ • 15 сек</span>
+            <img id="hero-after-img" src="img/after_perfume_warm.jpg" alt="Готовая студийная карточка парфюма на тёплом камне" />
+          </div>
         </div>
-        <div class="shot-box">
-          <span class="shot-label label-after">ПОСЛЕ • 15 сек</span>
-          <img src="img/after_handbag_boutique.jpg" alt="Готовая студийная карточка WB и Ozon в стиле бутика" />
+        <div class="hero-tabs" role="tablist" aria-label="Примеры До и После">
+          <button type="button" class="hero-tab active" data-hero-idx="0">✨ Парфюм</button>
+          <button type="button" class="hero-tab" data-hero-idx="1">🕯 Аромасвеча</button>
+          <button type="button" class="hero-tab" data-hero-idx="2">🎧 Наушники</button>
         </div>
       </div>
     </section>
@@ -219,19 +242,23 @@
       <h2>Реальные примеры для WB, Ozon, Яндекс.Маркета и Авито</h2>
       <div class="gallery">
         <div class="shot-box">
-          <span class="shot-label label-after">Косметика • Травертин</span>
-          <img src="img/after_serum_travertine.jpg" alt="Сыворотка для лица на тёплом травертине с тенью листьев" />
-        </div>
-        <div class="shot-box">
           <span class="shot-label label-after">Парфюм • Бутик-свет</span>
           <img src="img/after_perfume_warm.jpg" alt="Флакон парфюма на тёплом камне с живой тенью" />
         </div>
         <div class="shot-box">
-          <span class="shot-label label-after">Обувь • Мрамор</span>
-          <img src="img/after_sneaker_dark.jpg" alt="Кроссовок на светлом итальянском мраморе" />
+          <span class="shot-label label-after">Сыворотка • Голубой СПА</span>
+          <img src="img/after_aquaserum_spa.jpg" alt="Аква-сыворотка на прохладном голубом СПА-фоне с водной рябью" />
         </div>
         <div class="shot-box">
-          <span class="shot-label label-after">Гаджеты • Студия</span>
+          <span class="shot-label label-after">Аромасвеча • Дуб</span>
+          <img src="img/after_candle_oak.jpg" alt="Аромасвеча на тёплом дубе с мягкой зеленью эвкалипта" />
+        </div>
+        <div class="shot-box">
+          <span class="shot-label label-after">Смарт-часы • Кобальт</span>
+          <img src="img/after_watch_cobalt.jpg" alt="Смарт-часы на глубоком кобальтово-графитовом техно-фоне" />
+        </div>
+        <div class="shot-box">
+          <span class="shot-label label-after">Наушники • Базальт</span>
           <img src="img/after_headphones_dark.jpg" alt="Наушники на уникальном тёмном сланце" />
         </div>
         <div class="shot-box">
@@ -245,10 +272,6 @@
         <div class="shot-box">
           <span class="shot-label label-after">Я.Маркет • Белый #FFF</span>
           <img src="img/after_handbag_white.jpg" alt="Чистое каталожное фото на белом фоне для первого слайда Яндекс.Маркета и Ozon" />
-        </div>
-        <div class="shot-box">
-          <span class="shot-label label-after">Слайд 3 • Макро 2×</span>
-          <img src="img/after_handbag_macro.jpg" alt="3-й слайд Макро 2x кожи и фурнитуры" />
         </div>
       </div>
     </section>
@@ -520,6 +543,59 @@
     if (slider) {
       slider.addEventListener("input", updateCalc);
       updateCalc();
+    }
+
+    // Interactive 3-item Hero switcher (Perfume -> Candle -> Headphones)
+    var heroSlides = [
+      {
+        beforeImg: "img/before_perfume.jpg",
+        beforeLbl: "ДО • деревянный стол",
+        beforeAlt: "Исходное фото флакона парфюма на обычном столе",
+        afterImg: "img/after_perfume_warm.jpg",
+        afterLbl: "ПОСЛЕ • 15 сек",
+        afterAlt: "Готовая студийная карточка парфюма на тёплом камне"
+      },
+      {
+        beforeImg: "img/before_candle.jpg",
+        beforeLbl: "ДО • кухня дома",
+        beforeAlt: "Исходное фото аромасвечи на кухонной столешнице",
+        afterImg: "img/after_candle_oak.jpg",
+        afterLbl: "ПОСЛЕ • 15 сек",
+        afterAlt: "Готовая карточка аромасвечи на тёплом дубе с эвкалиптом"
+      },
+      {
+        beforeImg: "img/before_headphones.jpg",
+        beforeLbl: "ДО • обычный стол",
+        beforeAlt: "Исходное фото наушников на обычном белом столе",
+        afterImg: "img/after_headphones_dark.jpg",
+        afterLbl: "ПОСЛЕ • 15 сек",
+        afterAlt: "Готовая студийная карточка наушников на тёмном базальте"
+      }
+    ];
+    var heroTabs = document.querySelectorAll(".hero-tab");
+    var heroIdx = 0;
+    var heroTimer = null;
+    function setHeroSlide(i) {
+      heroIdx = i % heroSlides.length;
+      var s = heroSlides[heroIdx];
+      if (el("hero-before-img")) { el("hero-before-img").src = s.beforeImg; el("hero-before-img").alt = s.beforeAlt; }
+      if (el("hero-before-lbl")) el("hero-before-lbl").textContent = s.beforeLbl;
+      if (el("hero-after-img")) { el("hero-after-img").src = s.afterImg; el("hero-after-img").alt = s.afterAlt; }
+      if (el("hero-after-lbl")) el("hero-after-lbl").textContent = s.afterLbl;
+      for (var k = 0; k < heroTabs.length; k++) {
+        heroTabs[k].classList.toggle("active", k === heroIdx);
+      }
+    }
+    if (heroTabs.length) {
+      for (var k = 0; k < heroTabs.length; k++) {
+        (function (idx) {
+          heroTabs[idx].addEventListener("click", function () {
+            if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+            setHeroSlide(idx);
+          });
+        })(k);
+      }
+      heroTimer = setInterval(function () { setHeroSlide(heroIdx + 1); }, 5500);
     }
   })();
   </script>

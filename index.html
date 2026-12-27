@@ -98,17 +98,18 @@
       border-color: rgba(245,158,11,0.65); color: #fff;
       box-shadow: 0 6px 18px rgba(124, 58, 237, 0.25);
     }
-    .shot-box { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 22px 48px rgba(0,0,0,0.45); background: #0f1320; }
+    .shot-box { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 22px 48px rgba(0,0,0,0.45); background: #0f1320; display: flex; flex-direction: column; }
     .shot-box img, .shot-box video { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; }
     .shot-label {
-      position: absolute; top: 12px; left: 12px; z-index: 2; pointer-events: none; padding: 6px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      display: block; padding: 8px 12px; text-align: center;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
     }
     .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .video-cap { padding: 14px 16px; font-size: 14px; color: #cbd5e1; border-top: 1px solid var(--border); }
     .video-cap strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 3px; }
-    .label-before { background: rgba(220,38,38,0.92); color: #fff; }
-    .label-after { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); color: #0b0d14; }
+    .label-before { background: rgba(220,38,38,0.22); color: #fca5a5; }
+    .label-after { background: rgba(245,158,11,0.16); color: #fcd34d; }
     .section { padding: 48px 0; }
     .section h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin-bottom: 26px; text-align: center; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -148,9 +149,16 @@
     .cmp-table tr:last-child td { border-bottom: none; }
     .cmp-muted { color: var(--muted); }
     footer {
-      margin-top: 40px; padding: 30px 0 46px; border-top: 1px solid var(--border);
-      font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+      margin-top: 40px; padding: 28px 0 44px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 12px;
     }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .legal-toggle summary {
+      cursor: pointer; color: #64748b; font-size: 12px; user-select: none; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .legal-toggle summary::-webkit-details-marker { display: none; }
+    .legal-toggle summary:hover { color: #94a3b8; }
+    .legal-body { margin-top: 8px; font-size: 12px; color: #64748b; line-height: 1.6; }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 30px; }
       .grid-3, .grid-4, .video-grid, .calc-grid { grid-template-columns: 1fr; }
@@ -194,6 +202,45 @@
           <button type="button" class="hero-tab active" data-hero-idx="0">✨ Парфюм</button>
           <button type="button" class="hero-tab" data-hero-idx="1">🕯 Аромасвеча</button>
           <button type="button" class="hero-tab" data-hero-idx="2">🎧 Наушники</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🎬 Живые видеообложки 8 сек (Motion Pro)</h2>
+      <p style="text-align:center;color:var(--muted);max-width:680px;margin:-14px auto 26px;font-size:16px;">
+        Товар остаётся на 100% вашим без искажений: плавный наезд камеры, живая макро-лупа 2× по реальной фактуре, подсветка выгод 01→02→03 и бесшовный цикл. Собирается за 3–6 секунд с музыкой или без.
+      </p>
+      <div class="video-grid">
+        <div class="shot-box">
+          <span class="shot-label label-after">Мрамор • 8 сек MP4</span>
+          <video autoplay muted loop playsinline controls preload="metadata" poster="video/poster_handbag.jpg">
+            <source src="video/motion_handbag_marble.mp4" type="video/mp4" />
+          </video>
+          <div class="video-cap">
+            <strong>Светлый мрамор (Сумка)</strong>
+            Плавный зум → живая лупа 2× по коже и застёжке → подсветка выгод
+          </div>
+        </div>
+        <div class="shot-box">
+          <span class="shot-label label-after">Базальт • 8 сек MP4</span>
+          <video autoplay muted loop playsinline controls preload="metadata" poster="video/poster_thermos.jpg">
+            <source src="video/motion_thermos_dark.mp4" type="video/mp4" />
+          </video>
+          <div class="video-cap">
+            <strong>Тёмный базальт (Термокружка)</strong>
+            Золотые акценты, параллакс-переходы и мягкое свечение карточек 01→03
+          </div>
+        </div>
+        <div class="shot-box">
+          <span class="shot-label label-after">Сочный WB • 8 сек MP4</span>
+          <video autoplay muted loop playsinline controls preload="metadata" poster="video/poster_sneaker.jpg">
+            <source src="video/motion_sneaker_wb.mp4" type="video/mp4" />
+          </video>
+          <div class="video-cap">
+            <strong>Фиолетовый WB (Кроссовки)</strong>
+            Макро-лупа по сетке и шнуровке + фиолетовая подсветка в тон витрины
+          </div>
         </div>
       </div>
     </section>
@@ -272,45 +319,6 @@
         <div class="shot-box">
           <span class="shot-label label-after">Я.Маркет • Белый #FFF</span>
           <img src="img/after_handbag_white.jpg" alt="Чистое каталожное фото на белом фоне для первого слайда Яндекс.Маркета и Ozon" />
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>🎬 Живые видеообложки 8 сек (обновлённый Motion Pro)</h2>
-      <p style="text-align:center;color:var(--muted);max-width:680px;margin:-14px auto 26px;font-size:16px;">
-        Товар остаётся на 100% вашим без искажений: плавный наезд камеры, живая макро-лупа 2× по реальной фактуре, подсветка выгод 01→02→03 и бесшовный цикл. Собирается за 3–6 секунд с музыкой или без.
-      </p>
-      <div class="video-grid">
-        <div class="shot-box">
-          <span class="shot-label label-after">Мрамор • 8 сек MP4</span>
-          <video autoplay muted loop playsinline controls preload="metadata" poster="video/poster_handbag.jpg">
-            <source src="video/motion_handbag_marble.mp4" type="video/mp4" />
-          </video>
-          <div class="video-cap">
-            <strong>Светлый мрамор (Сумка)</strong>
-            Плавный зум → живая лупа 2× по коже и застёжке → подсветка выгод
-          </div>
-        </div>
-        <div class="shot-box">
-          <span class="shot-label label-after">Базальт • 8 сек MP4</span>
-          <video autoplay muted loop playsinline controls preload="metadata" poster="video/poster_thermos.jpg">
-            <source src="video/motion_thermos_dark.mp4" type="video/mp4" />
-          </video>
-          <div class="video-cap">
-            <strong>Тёмный базальт (Термокружка)</strong>
-            Золотые акценты, параллакс-переходы и мягкое свечение карточек 01→03
-          </div>
-        </div>
-        <div class="shot-box">
-          <span class="shot-label label-after">Сочный WB • 8 сек MP4</span>
-          <video autoplay muted loop playsinline controls preload="metadata" poster="video/poster_sneaker.jpg">
-            <source src="video/motion_sneaker_wb.mp4" type="video/mp4" />
-          </video>
-          <div class="video-cap">
-            <strong>Фиолетовый WB (Кроссовки)</strong>
-            Макро-лупа по сетке и шнуровке + фиолетовая подсветка в тон витрины
-          </div>
         </div>
       </div>
     </section>
@@ -469,14 +477,21 @@
     </section>
 
     <footer>
-      <div>
-        <strong>ТопКарточка</strong> — онлайн-сервис графического дизайна для маркетплейсов.<br />
-        Исполнитель: Моисеев Пётр Андреевич (самозанятый, плательщик НПД), ИНН 772858874404.
+      <div class="footer-top">
+        <div>
+          <strong>ТопКарточка</strong> — студийные карточки и видеообложки для WB, Ozon, Яндекс.Маркета и Авито.
+        </div>
+        <div>
+          Telegram-бот: <a href="https://t.me/top_kartochka_ai_bot" style="color:#c084fc;">@top_kartochka_ai_bot</a> • Канал примеров: <a href="https://t.me/topkartochka_ai" style="color:#fcd34d;">@topkartochka_ai</a>
+        </div>
       </div>
-      <div>
-        Telegram-бот: <a href="https://t.me/top_kartochka_ai_bot" style="color:#c084fc;">@top_kartochka_ai_bot</a> • Канал кейсов: <a href="https://t.me/topkartochka_ai" style="color:#fcd34d;">@topkartochka_ai</a><br />
-        Поддержка: peter__91@mail.ru
-      </div>
+      <details class="legal-toggle">
+        <summary>Правовая информация и реквизиты ▾</summary>
+        <div class="legal-body">
+          Исполнитель: Моисеев Пётр Андреевич (плательщик НПД / самозанятый), ИНН 772858874404.<br />
+          Почта для обращений и возвратов: peter__91@mail.ru
+        </div>
+      </details>
     </footer>
   </div>
   <script>

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ТопКарточка — студийные карточки, уникальные ИИ-фоны и видеообложки для WB, Ozon, Яндекс.Маркета и Авито</title>
-  <meta name="description" content="Превращаем фото товара с телефона в карточку 3:4 и 1:1 за 10–15 секунд: 100% оригинальный товар, богатые ИИ-фоны и белый каталог #FFF, 4-слайдовая воронка и видеообложки для Wildberries, Ozon, Яндекс.Маркета, Авито и интернет-магазинов." />
+  <meta name="description" content="Превращаем фото товара с телефона в карточку 3:4 и 1:1 за 10–15 секунд: 100% оригинальный товар, чёткость 2×, бренд-стиль, пакетная загрузка альбомом в ZIP, 7-слайдовая воронка, бесплатное SEO каждый день и видеообложки для Wildberries, Ozon, Яндекс.Маркета и Авито." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://peter91peter91.github.io/topkartochka/" />
   <meta property="og:title" content="ТопКарточка — карточки, уникальные ИИ-фоны и видеообложки для WB, Ozon, Яндекс.Маркета и Авито" />
-  <meta property="og:description" content="Пресеты под WB, Ozon, Яндекс.Маркет и Авито: 100% оригинальный товар, свой фон текстом за 10–20 сек, чистый белый #FFF, режим без текста, 4 слайда воронки и 8с видеообложки с музыкой." />
+  <meta property="og:description" content="Пресеты под WB, Ozon, Яндекс.Маркет и Авито: 100% оригинальный товар, свой фон текстом за 10–20 сек, чёткость 2×, бренд-стиль, альбомы до 10 фото в ZIP, 7 слайдов воронки и 8с видеообложки с музыкой." />
   <meta property="og:image" content="https://peter91peter91.github.io/topkartochka/img/after_handbag_boutique.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://peter91peter91.github.io/topkartochka/" />
@@ -20,7 +20,7 @@
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Telegram, Web, iOS, Android",
     "url": "https://peter91peter91.github.io/topkartochka/",
-    "description": "Telegram-бот для продавцов на Wildberries, Ozon, Яндекс.Маркете, Авито, Lamoda и в интернет-магазинах: превращает фото товара с телефона в студийную карточку 3:4 или 1:1 за 10-15 секунд с богатыми ИИ-фонами, белым каталогом #FFF, режимом без текста, 4-слайдовой воронкой, SEO и 8-секундной видеообложкой MP4 с музыкой.",
+    "description": "Telegram-бот для продавцов на Wildberries, Ozon, Яндекс.Маркете, Авито, Lamoda и в интернет-магазинах: превращает фото товара с телефона в студийную карточку 3:4 или 1:1 за 10-15 секунд с богатыми ИИ-фонами, чёткостью 2×, бренд-стилем, пакетной загрузкой альбомом в ZIP, белым каталогом #FFF, 7-слайдовой воронкой, SEO и 8-секундной видеообложкой MP4 с музыкой.",
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "RUB",
@@ -109,13 +109,35 @@
     .price-val { font-size: 36px; font-weight: 800; margin: 14px 0 6px; }
     .price-old { text-decoration: line-through; color: var(--muted); font-size: 16px; margin-right: 6px; }
     .price-list { list-style: none; text-align: left; margin: 18px 0 24px; font-size: 14px; color: #cbd5e1; display: grid; gap: 8px; }
+    .calc-box {
+      background: linear-gradient(180deg, rgba(124,58,237,0.14) 0%, var(--card) 100%);
+      border: 1px solid rgba(124,58,237,0.45);
+      border-radius: 22px; padding: 28px;
+    }
+    .calc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+    .calc-count { font-size: 28px; font-weight: 800; color: #fcd34d; }
+    .calc-range { width: 100%; accent-color: #9333ea; height: 8px; cursor: pointer; margin-bottom: 24px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .calc-stat { background: rgba(11,13,20,0.65); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .calc-stat .lbl { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .calc-stat .val { font-size: 26px; font-weight: 800; color: #fff; }
+    .calc-stat .sub { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+    .calc-stat.win { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.10); }
+    .calc-stat.win .val { color: #fcd34d; }
+    .cmp-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 20px; background: var(--card); }
+    .cmp-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14px; }
+    .cmp-table th, .cmp-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    .cmp-table th { font-size: 14px; font-weight: 800; color: #e2e8f0; background: rgba(255,255,255,0.03); }
+    .cmp-table th.ours, .cmp-table td.ours { background: rgba(124,58,237,0.12); color: #fff; font-weight: 600; }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-muted { color: var(--muted); }
     footer {
       margin-top: 40px; padding: 30px 0 46px; border-top: 1px solid var(--border);
       font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
     }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 30px; }
-      .grid-3, .grid-4, .video-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-4, .video-grid, .calc-grid { grid-template-columns: 1fr; }
       .gallery { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -165,8 +187,8 @@
           <p>Не нужно ставить товар на заезженные шаблонные подиумы. Генерируйте уникальные фотореалистичные сцены в 1 клик или просто напишите по-русски любой фон (дуб, бетон, снег, студия) — готово за 10–20 сек.</p>
         </div>
         <div class="card">
-          <h3>🎬 4 слайда воронки + Симулятор WB + видео Motion Pro</h3>
-          <p>Обложка + Выгоды + крупный план 2× + сравнение «Наш vs Аналог», бесплатный симулятор выдачи WB/Ozon и динамическая 8-сек видеообложка 1080×1440: плавный зум, живая макро-лупа 2× и поочерёдная подсветка выгод 01→03 с музыкой.</p>
+          <h3>🎬 7 слайдов воронки + Бренд-стиль + видео Motion Pro</h3>
+          <p>Обложка, Выгоды, Макро 2×, Сравнение, Размеры, Комплектация и Уход — плюс чёткость 2×, профиль «Бренд-стиль», пакетная загрузка альбомов до 10 фото в ZIP, бесплатное SEO каждый день и 8-сек видеообложка Motion Pro.</p>
         </div>
       </div>
     </section>
@@ -188,7 +210,7 @@
         </div>
         <div class="card">
           <div class="speed-val">&lt; 1 минуты</div>
-          <p>Полная серия из 4 слайдов + свой фон + видеообложка + SEO</p>
+          <p>Полная серия из 7 слайдов + свой фон + видеообложка + SEO (или целый альбом до 10 фото в ZIP)</p>
         </div>
       </div>
     </section>
@@ -280,7 +302,7 @@
             <ul class="price-list">
               <li>✔ 5 HD-карточек (<span id="per-starter">~58 ₽/шт</span>) без знака</li>
               <li>✔ 1 видеообложка 8с MP4 (с музыкой или без)</li>
-              <li>✔ Все 4 слайда, свои фоны и правка текста — бесплатно</li>
+              <li>✔ Все 7 слайдов, чёткость 2×, бренд-стиль и правки — бесплатно</li>
               <li>✔ Кредиты не сгорают (в отличие от подписок)</li>
             </ul>
           </div>
@@ -294,7 +316,7 @@
             <ul class="price-list">
               <li>✔ 40 HD-карточек (<span id="per-seller">~30 ₽/шт</span>)</li>
               <li>✔ 5 видеообложек 8с MP4 (3:4 и Ozon 1:1)</li>
-              <li>✔ Полная 4-слайдовая воронка + 2 варианта (A/B) + SEO</li>
+              <li>✔ Полная 7-слайдовая воронка + пакетный альбом в ZIP + 2 варианта (A/B) + SEO</li>
               <li>✔ Оплата СБП / Карты РФ через ЮKassa с чеком</li>
             </ul>
           </div>
@@ -314,6 +336,94 @@
           </div>
           <a class="cta-btn" style="padding:14px 20px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">Открыть в Telegram</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Калькулятор экономии: дизайнер vs ТопКарточка</h2>
+      <div class="calc-box">
+        <div class="calc-top">
+          <div>
+            <div style="font-size:15px;color:#cbd5e1;font-weight:700;">Сколько карточек товаров нужно оформить?</div>
+            <div style="font-size:13px;color:var(--muted);">Подвиньте ползунок — расчёт автоматически учитывает текущую акцию</div>
+          </div>
+          <div class="calc-count"><span id="calc-n">20</span> карточек</div>
+        </div>
+        <input id="calc-slider" class="calc-range" type="range" min="5" max="150" step="5" value="20" aria-label="Количество карточек" />
+        <div class="calc-grid">
+          <div class="calc-stat">
+            <div class="lbl">Дизайнер / студия</div>
+            <div class="val" id="calc-studio">24 000 ₽</div>
+            <div class="sub" id="calc-studio-time">~1 200 ₽/шт • 3–5 дней + платные правки</div>
+          </div>
+          <div class="calc-stat">
+            <div class="lbl">ТопКарточка (по акции)</div>
+            <div class="val" id="calc-ours">~600 ₽</div>
+            <div class="sub" id="calc-ours-time">~5 минут на весь объём • правки 0 ₽</div>
+          </div>
+          <div class="calc-stat win">
+            <div class="lbl">Ваша экономия</div>
+            <div class="val" id="calc-save">23 400 ₽</div>
+            <div class="sub">Кредиты не сгорают • +2 HD и 1 видео бесплатно</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:22px;">
+          <a class="cta-btn" style="padding:15px 28px;font-size:16px;" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">🎁 Проверить на своём товаре бесплатно</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Честное сравнение с дизайн-студией и обычными ИИ</h2>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Что важно селлеру</th>
+              <th class="ours">🟣 ТопКарточка</th>
+              <th>Дизайн-студия</th>
+              <th>Обычные ИИ-генераторы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Сохранность товара (возвраты на ПВЗ)</td>
+              <td class="ours">✅ 100% ваш товар 1-в-1 без перерисовки</td>
+              <td class="cmp-muted">✅ Товар не искажают</td>
+              <td class="cmp-muted">⚠️ Часто меняют швы, логотип и оттенок</td>
+            </tr>
+            <tr>
+              <td>Скорость получения карточки</td>
+              <td class="ours">✅ 10–15 секунд прямо в Telegram</td>
+              <td class="cmp-muted">⏳ 2–5 дней на бриф и очередь</td>
+              <td class="cmp-muted">⚡ 15–60 сек, но нужны перегенерации</td>
+            </tr>
+            <tr>
+              <td>Смена фонов, масштаба, чёткость 2× и правки текста</td>
+              <td class="ours">✅ Бесплатно (0 ₽, без лимита попыток)</td>
+              <td class="cmp-muted">💸 100–450 ₽ за правку / замену фото</td>
+              <td class="cmp-muted">💸 Списывают кредиты за каждую попытку</td>
+            </tr>
+            <tr>
+              <td>Видеообложка 8 сек (WB 3:4 и Ozon 1:1)</td>
+              <td class="ours">✅ За 5 секунд, 1 видео бесплатно, без подписки</td>
+              <td class="cmp-muted">💸 От 1 500–3 000 ₽ за ролик</td>
+              <td class="cmp-muted">⚠️ Только в дорогих подписках от 2 990 ₽/мес</td>
+            </tr>
+            <tr>
+              <td>Проверка модерации 2026 + превью «В поиске WB»</td>
+              <td class="ours">✅ Встроено + 1 бесплатное SEO в день</td>
+              <td class="cmp-muted">⚠️ Зависит от опыта дизайнера</td>
+              <td class="cmp-muted">❌ Обычно нет</td>
+            </tr>
+            <tr>
+              <td>Цена за 1 HD-карточку</td>
+              <td class="ours" id="cmp-price-range">🔥 От 20 до 58 ₽ (пакеты не сгорают)</td>
+              <td class="cmp-muted">1 000–2 500 ₽</td>
+              <td class="cmp-muted">Подписка 750–3 990 ₽/мес (сгорает)</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -387,6 +497,30 @@
     if (el("per-starter")) el("per-starter").textContent = "~" + Math.floor(p5 / 5) + " ₽/шт";
     if (el("per-seller")) el("per-seller").textContent = "~" + Math.floor(p40 / 40) + " ₽/шт";
     if (el("per-pro")) el("per-pro").textContent = "~" + Math.floor(p150 / 150) + " ₽/шт";
+    if (el("cmp-price-range")) el("cmp-price-range").textContent = "🔥 От " + Math.floor(p150 / 150) + " до " + Math.floor(p5 / 5) + " ₽ (пакеты не сгорают)";
+
+    // Live savings calculator synced with active promo
+    var slider = el("calc-slider");
+    function updateCalc() {
+      if (!slider) return;
+      var n = parseInt(slider.value, 10) || 20;
+      var studioCost = n * 1200;
+      var unit = n >= 100 ? (p150 / 150) : (n >= 20 ? (p40 / 40) : (p5 / 5));
+      var ourCost = Math.max(p5, Math.round((n * unit) / 10) * 10);
+      var saved = Math.max(0, studioCost - ourCost);
+      var mins = Math.max(2, Math.round(n * 0.25));
+      var days = n <= 10 ? "1–2 дня" : (n <= 40 ? "3–5 дней" : "1–2 недели");
+      if (el("calc-n")) el("calc-n").textContent = String(n);
+      if (el("calc-studio")) el("calc-studio").textContent = fmt(studioCost);
+      if (el("calc-studio-time")) el("calc-studio-time").textContent = "~1 200 ₽/шт • " + days + " + платные правки";
+      if (el("calc-ours")) el("calc-ours").textContent = "~" + fmt(ourCost);
+      if (el("calc-ours-time")) el("calc-ours-time").textContent = "~" + mins + " мин на весь объём • правки 0 ₽";
+      if (el("calc-save")) el("calc-save").textContent = fmt(saved);
+    }
+    if (slider) {
+      slider.addEventListener("input", updateCalc);
+      updateCalc();
+    }
   })();
   </script>
 </body>

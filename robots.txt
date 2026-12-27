@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://peter91peter91.github.io/topkartochka/sitemap.xml
+Sitemap: https://topkartochka-ai.ru/sitemap.xml

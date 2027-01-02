@@ -24,7 +24,7 @@
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "RUB",
-      "lowPrice": "290",
+      "lowPrice": "99",
       "highPrice": "4990"
     }
   }
@@ -80,9 +80,53 @@
     .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(124, 58, 237, 0.56); }
     .sub-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
     .hero-visual-wrap { display: flex; flex-direction: column; gap: 12px; }
-    .hero-visual {
-      display: grid; grid-template-columns: 0.72fr 1fr; gap: 14px; align-items: center;
+    .ba-slider {
+      position: relative; width: 100%; aspect-ratio: 3/4; border-radius: 22px; overflow: hidden;
+      border: 1px solid rgba(192,132,252,0.32); box-shadow: 0 24px 52px rgba(0,0,0,0.52);
+      background: #0f1320; user-select: none; touch-action: pan-y;
     }
+    .ba-slider img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
+    }
+    .ba-before-wrap {
+      position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 50% 0 0);
+    }
+    .ba-handle {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff;
+      box-shadow: 0 0 14px rgba(0,0,0,0.75); pointer-events: none; transform: translateX(-1px);
+    }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed 0%, #f59e0b 100%);
+      border: 2px solid #fff; color: #fff; font-weight: 800; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+    }
+    .ba-range {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; z-index: 4;
+    }
+    .ba-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 4px;
+    }
+    .ba-bar .tag-b { color: #fca5a5; }
+    .ba-bar .tag-a { color: #fcd34d; }
+    .tripwire-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.14) 0%, rgba(124,58,237,0.18) 100%);
+      border: 1px solid rgba(245,158,11,0.45); border-radius: 20px; padding: 20px 24px; margin-bottom: 20px;
+    }
+    .tripwire-banner h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .tripwire-banner p { font-size: 14px; color: #cbd5e1; margin: 0; }
+    .trust-strip {
+      margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px;
+      font-size: 13px; color: #cbd5e1; padding: 14px 18px;
+      background: rgba(19,23,36,0.75); border: 1px solid var(--border); border-radius: 14px;
+    }
+    .test2s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .test2s-bad { border-color: rgba(239,68,68,0.35); background: linear-gradient(180deg, rgba(239,68,68,0.08) 0%, var(--card) 100%); }
+    .test2s-good { border-color: rgba(16,185,129,0.40); background: linear-gradient(180deg, rgba(16,185,129,0.10) 0%, var(--card) 100%); }
     .hero-tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
     }
@@ -161,7 +205,7 @@
     .legal-body { margin-top: 8px; font-size: 12px; color: #64748b; line-height: 1.6; }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 30px; }
-      .grid-3, .grid-4, .video-grid, .calc-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-4, .video-grid, .calc-grid, .test2s-grid { grid-template-columns: 1fr; }
       .gallery { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -173,30 +217,33 @@
         <img src="img/logo.jpg" alt="ТопКарточка" />
         ТопКарточка
       </a>
-      <div class="promo-chip" id="header-promo-chip">🎄 Акция -40% до 11 января • +2 HD и 1 видео бесплатно</div>
+      <div class="promo-chip" id="header-promo-chip">🎄 Акция -40% до 11 января • 1-й товар HD бесплатно • от 99 ₽</div>
     </header>
 
     <section class="hero">
       <div>
-        <div class="promo-chip">🎁 Акция запуска: 2 HD-карточки без знака + 1 видеообложка БЕСПЛАТНО</div>
-        <h1>Карточки с <span>уникальными ИИ-фонами</span> и видеообложки для всех маркетплейсов</h1>
-        <p>Готовые пресеты под <strong>Wildberries, Ozon, Яндекс.Маркет, Авито</strong> и интернет-магазины: богатые ИИ-фоны или чистый белый каталог #FFF, ваши плюсы или чистое фото без текста, без перерисовки товара. Отправьте фото в Telegram — <strong>2 HD-карточки без водяного знака и 1 видеообложка уже ждут на балансе</strong>.</p>
-        <a class="cta-btn" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">
-          🎁 Забрать 2 HD-карточки бесплатно
+        <div class="promo-chip">🎁 1-я HD-карточка без знака БЕСПЛАТНО • далее от 99 ₽ за товар</div>
+        <h1>Карточки с <span>уникальными ИИ-фонами</span> и видеообложки для WB, Ozon и Я.Маркета</h1>
+        <p>Отправьте обычное фото с телефона в Telegram — за <strong>15 секунд</strong> получите готовую карточку, <strong>7 слайдов воронки, SEO и видеообложку</strong>. Товар остаётся <strong>1-в-1 вашим</strong> без перерисовки этикеток и цвета. Превью и правки фонов — бесплатно.</p>
+        <a class="cta-btn" href="https://t.me/top_kartochka_ai_bot?start=src_site_hero" target="_blank" rel="noopener">
+          🎁 Сделать 1-ю HD-карточку бесплатно
         </a>
-        <div class="sub-note" id="hero-promo-note">✅ 100% оригинальный товар • Первые 2 HD-карточки и 1 видео бесплатно • Новогодняя акция -40% на пакеты до 11 января • +1 HD за отзыв</div>
+        <div class="sub-note" id="hero-promo-note">✅ 100% оригинальный товар • 1-я HD-карточка бесплатно • Разовый тест 99 ₽ • Акция -40% на пакеты • Чек + возврат 14 дней</div>
       </div>
 
       <div class="hero-visual-wrap">
-        <div class="hero-visual">
-          <div class="shot-box">
-            <span class="shot-label label-before" id="hero-before-lbl">ДО • деревянный стол</span>
+        <div class="ba-bar">
+          <span class="tag-b" id="hero-before-lbl">← ДО • деревянный стол</span>
+          <span>↔ Потяните шторку</span>
+          <span class="tag-a" id="hero-after-lbl">ПОСЛЕ • 15 сек →</span>
+        </div>
+        <div class="ba-slider" id="ba-slider">
+          <img id="hero-after-img" src="img/after_perfume_warm.jpg" alt="Готовая студийная карточка парфюма на тёплом камне" />
+          <div class="ba-before-wrap" id="ba-before-wrap">
             <img id="hero-before-img" src="img/before_perfume.jpg" alt="Исходное фото флакона парфюма на обычном столе" />
           </div>
-          <div class="shot-box">
-            <span class="shot-label label-after" id="hero-after-lbl">ПОСЛЕ • 15 сек</span>
-            <img id="hero-after-img" src="img/after_perfume_warm.jpg" alt="Готовая студийная карточка парфюма на тёплом камне" />
-          </div>
+          <div class="ba-handle" id="ba-handle"><div class="ba-knob">↔</div></div>
+          <input class="ba-range" id="ba-range" type="range" min="5" max="95" value="46" aria-label="Сравнение До и После" />
         </div>
         <div class="hero-tabs" role="tablist" aria-label="Примеры До и После">
           <button type="button" class="hero-tab active" data-hero-idx="0">✨ Парфюм</button>
@@ -324,49 +371,79 @@
     </section>
 
     <section class="section">
+      <h2>⏱ Проходит ли ваша обложка «2-секундный тест» в поиске WB?</h2>
+      <div class="test2s-grid">
+        <div class="card test2s-bad">
+          <h3>❌ Как сливают бюджет 80% карточек</h3>
+          <p>Покупатель листает ленту с телефона и смотрит на карточку <strong>ровно 2 секунды</strong>. Если за это время он запомнил только кричащую плашку «СКИДКА 50% / ХИТ», а сам товар мелкий и текст перекрыт иконками WB — реклама крутится впустую, CTR падает ниже 2%.</p>
+        </div>
+        <div class="card test2s-good">
+          <h3>✅ Как собирает ТопКарточка</h3>
+          <p>Крупный <strong>оригинальный товар 1-в-1</strong>, контрастный уникальный ИИ-фон, 2–3 чистых факта без стоп-слов модерации и встроенный симулятор <strong>«📱 В поиске WB»</strong> + <strong>3 обложки для A/B теста CTR</strong> за 15 секунд.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:20px;">
+        <a class="cta-btn" style="padding:14px 26px;font-size:16px;" href="https://t.me/top_kartochka_ai_bot?start=src_site_2sec" target="_blank" rel="noopener">📱 Проверить свой товар в поиске WB бесплатно</a>
+      </div>
+    </section>
+
+    <section class="section">
       <h2 id="tariffs-heading">🎄 Новогодняя акция -40% до 11 января (пакеты не сгорают)</h2>
+      <div class="tripwire-banner">
+        <div>
+          <h3>⚡ Хотите проверить на одном товаре без покупки пакета?</h3>
+          <p><strong>1 товар под ключ — 99 ₽</strong> (обложка HD + все 7 слайдов воронки + готовое SEO) • или <strong>1 товар + 8с видеообложка — 149 ₽</strong></p>
+        </div>
+        <a class="cta-btn" style="padding:14px 24px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=src_site_tripwire" target="_blank" rel="noopener">Попробовать 1 товар (0 ₽ / 99 ₽)</a>
+      </div>
       <div class="grid-3">
         <div class="card price-card">
           <div>
-            <h3>Пробный • 5 фото + 1 видео</h3>
+            <h3>Пробный • 5 товаров + 1 видео</h3>
             <div class="price-val"><span class="price-old">490 ₽</span><span id="price-starter">290 ₽</span></div>
             <ul class="price-list">
-              <li>✔ 5 HD-карточек (<span id="per-starter">~58 ₽/шт</span>) без знака</li>
+              <li>✔ 5 товаров в HD (<span id="per-starter">~58 ₽/товар</span>) без знака</li>
               <li>✔ 1 видеообложка 8с MP4 (с музыкой или без)</li>
               <li>✔ Все 7 слайдов, чёткость 2×, бренд-стиль и правки — бесплатно</li>
               <li>✔ Кредиты не сгорают (в отличие от подписок)</li>
             </ul>
           </div>
-          <a class="cta-btn" style="padding:14px 20px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">Открыть в Telegram</a>
+          <a class="cta-btn" style="padding:14px 20px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=src_site_tariff" target="_blank" rel="noopener">Открыть в Telegram</a>
         </div>
 
         <div class="card price-card featured">
           <div>
-            <h3>⭐ Селлер • 40 фото + 5 видео</h3>
+            <h3>⭐ Селлер • 40 товаров + 5 видео</h3>
             <div class="price-val"><span class="price-old">1 990 ₽</span><span id="price-seller">1 190 ₽</span></div>
             <ul class="price-list">
-              <li>✔ 40 HD-карточек (<span id="per-seller">~30 ₽/шт</span>)</li>
+              <li>✔ 40 товаров в HD (<span id="per-seller">~30 ₽/товар</span>)</li>
               <li>✔ 5 видеообложек 8с MP4 (3:4 и Ozon 1:1)</li>
-              <li>✔ Полная 7-слайдовая воронка + пакетный альбом в ZIP + 2 варианта (A/B) + SEO</li>
+              <li>✔ Полная 7-слайдовая воронка + пакетный альбом в ZIP + 3 обложки (A/B) + SEO</li>
               <li>✔ Оплата СБП / Карты РФ через ЮKassa с чеком</li>
             </ul>
           </div>
-          <a class="cta-btn" style="padding:14px 20px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">Выбрать тариф</a>
+          <a class="cta-btn" style="padding:14px 20px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=src_site_tariff" target="_blank" rel="noopener">Выбрать тариф</a>
         </div>
 
         <div class="card price-card">
           <div>
-            <h3>Про • 150 фото + 20 видео</h3>
+            <h3>Про • 150 товаров + 20 видео</h3>
             <div class="price-val"><span class="price-old">4 990 ₽</span><span id="price-pro">2 990 ₽</span></div>
             <ul class="price-list">
-              <li>✔ 150 HD-карточек (<span id="per-pro">~20 ₽/шт</span>)</li>
+              <li>✔ 150 товаров в HD (<span id="per-pro">~20 ₽/товар</span>)</li>
               <li>✔ 20 видеообложек 8с MP4</li>
               <li>✔ Идеально для менеджеров МП и агентств</li>
               <li>✔ Рефералка: +1 HD бесплатно за друга</li>
             </ul>
           </div>
-          <a class="cta-btn" style="padding:14px 20px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">Открыть в Telegram</a>
+          <a class="cta-btn" style="padding:14px 20px;font-size:15px;" href="https://t.me/top_kartochka_ai_bot?start=src_site_tariff" target="_blank" rel="noopener">Открыть в Telegram</a>
         </div>
+      </div>
+      <div class="trust-strip">
+        <span>💳 СБП, карты РФ, SberPay (ЮKassa) и Telegram Stars</span>
+        <span>🧾 Официальный чек самозанятого</span>
+        <span>🛡 Возврат неиспользованного пакета — 14 дней</span>
+        <span>♾ Баланс не сгорает</span>
       </div>
     </section>
 
@@ -395,11 +472,11 @@
           <div class="calc-stat win">
             <div class="lbl">Ваша экономия</div>
             <div class="val" id="calc-save">23 400 ₽</div>
-            <div class="sub">Кредиты не сгорают • +2 HD и 1 видео бесплатно</div>
+            <div class="sub">Кредиты не сгорают • 1-й товар HD бесплатно • далее от 20 ₽</div>
           </div>
         </div>
         <div style="text-align:center;margin-top:22px;">
-          <a class="cta-btn" style="padding:15px 28px;font-size:16px;" href="https://t.me/top_kartochka_ai_bot?start=promo_START20" target="_blank" rel="noopener">🎁 Проверить на своём товаре бесплатно</a>
+          <a class="cta-btn" style="padding:15px 28px;font-size:16px;" href="https://t.me/top_kartochka_ai_bot?start=src_site_calc" target="_blank" rel="noopener">🎁 Проверить на своём товаре бесплатно</a>
         </div>
       </div>
     </section>
@@ -467,7 +544,7 @@
         </div>
         <div class="card">
           <h3>Можно попробовать бесплатно?</h3>
-          <p>Да! Сейчас на старте каждому новому аккаунту сразу начисляются 2 полноценные HD-карточки без водяного знака и 1 видеообложка на пробу. Плюс дарим +1 HD и +1 видео за найденный баг или идею и до +4 HD за честные отзывы. А превью, смена фонов и правка текста бесплатны всегда.</p>
+          <p>Да! Каждому новому аккаунту сразу начисляется 1 полноценная HD-карточка без водяного знака (все 7 слайдов + SEO) — чтобы проверить качество на своём товаре без риска. А превью, смена ИИ-фонов, симулятор поиска WB и правка текста бесплатны всегда. Разовая разблокировка дополнительного товара — от 99 ₽.</p>
         </div>
         <div class="card">
           <h3>Как оплатить и получить чек?</h3>
@@ -533,16 +610,28 @@
 
     var p5 = calc(490), p40 = calc(1990), p150 = calc(4990);
     var el = function (id) { return document.getElementById(id); };
-    if (el("header-promo-chip")) el("header-promo-chip").textContent = title + " • +2 HD и 1 видео бесплатно";
-    if (el("hero-promo-note")) el("hero-promo-note").textContent = "✅ 100% оригинальный товар • Первые 2 HD-карточки и 1 видео бесплатно • " + title + " • +1 HD за отзыв";
+    if (el("header-promo-chip")) el("header-promo-chip").textContent = title + " • 1-й товар HD бесплатно • от 99 ₽";
+    if (el("hero-promo-note")) el("hero-promo-note").textContent = "✅ 100% оригинальный товар • 1-я HD-карточка бесплатно • Разовый тест 99 ₽ • " + title + " • Чек + возврат 14 дней";
     if (el("tariffs-heading")) el("tariffs-heading").textContent = title + " (пакеты не сгорают)";
     if (el("price-starter")) el("price-starter").textContent = fmt(p5);
     if (el("price-seller")) el("price-seller").textContent = fmt(p40);
     if (el("price-pro")) el("price-pro").textContent = fmt(p150);
-    if (el("per-starter")) el("per-starter").textContent = "~" + Math.floor(p5 / 5) + " ₽/шт";
-    if (el("per-seller")) el("per-seller").textContent = "~" + Math.floor(p40 / 40) + " ₽/шт";
-    if (el("per-pro")) el("per-pro").textContent = "~" + Math.floor(p150 / 150) + " ₽/шт";
+    if (el("per-starter")) el("per-starter").textContent = "~" + Math.floor(p5 / 5) + " ₽/товар";
+    if (el("per-seller")) el("per-seller").textContent = "~" + Math.floor(p40 / 40) + " ₽/товар";
+    if (el("per-pro")) el("per-pro").textContent = "~" + Math.floor(p150 / 150) + " ₽/товар";
     if (el("cmp-price-range")) el("cmp-price-range").textContent = "🔥 От " + Math.floor(p150 / 150) + " до " + Math.floor(p5 / 5) + " ₽ (пакеты не сгорают)";
+
+    // Interactive Before/After drag slider
+    var baRange = el("ba-range"), baBefore = el("ba-before-wrap"), baHandle = el("ba-handle");
+    function updateBA(val) {
+      var v = Math.max(5, Math.min(95, parseFloat(val) || 46));
+      if (baBefore) baBefore.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+      if (baHandle) baHandle.style.left = v + "%";
+    }
+    if (baRange) {
+      baRange.addEventListener("input", function () { updateBA(baRange.value); });
+      updateBA(baRange.value);
+    }
 
     // Live savings calculator synced with active promo
     var slider = el("calc-slider");
@@ -571,26 +660,26 @@
     var heroSlides = [
       {
         beforeImg: "img/before_perfume.jpg",
-        beforeLbl: "ДО • деревянный стол",
+        beforeLbl: "← ДО • деревянный стол",
         beforeAlt: "Исходное фото флакона парфюма на обычном столе",
         afterImg: "img/after_perfume_warm.jpg",
-        afterLbl: "ПОСЛЕ • 15 сек",
+        afterLbl: "ПОСЛЕ • 15 сек →",
         afterAlt: "Готовая студийная карточка парфюма на тёплом камне"
       },
       {
         beforeImg: "img/before_candle.jpg",
-        beforeLbl: "ДО • кухня дома",
+        beforeLbl: "← ДО • кухня дома",
         beforeAlt: "Исходное фото аромасвечи на кухонной столешнице",
         afterImg: "img/after_candle_oak.jpg",
-        afterLbl: "ПОСЛЕ • 15 сек",
+        afterLbl: "ПОСЛЕ • 15 сек →",
         afterAlt: "Готовая карточка аромасвечи на тёплом дубе с эвкалиптом"
       },
       {
         beforeImg: "img/before_headphones.jpg",
-        beforeLbl: "ДО • обычный стол",
+        beforeLbl: "← ДО • обычный стол",
         beforeAlt: "Исходное фото наушников на обычном белом столе",
         afterImg: "img/after_headphones_dark.jpg",
-        afterLbl: "ПОСЛЕ • 15 сек",
+        afterLbl: "ПОСЛЕ • 15 сек →",
         afterAlt: "Готовая студийная карточка наушников на тёмном базальте"
       }
     ];
